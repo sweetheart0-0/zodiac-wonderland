@@ -10,6 +10,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
+ #visitor-counter {
+    margin-top: 15px;
+    padding: 12px 20px;
+    display: inline-block;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.8);
+    color: #a75c91;
+    font-size: 13px;
+    box-shadow: 0 5px 20px rgba(160,100,160,0.12);
+}
 *{margin:0;padding:0;box-sizing:border-box}
 
 body{
@@ -240,12 +251,13 @@ button:hover{
  color:#a75c91;
  margin:18px 0;
 }
+<div class="footer">
+    ✧ صُنع بالزهور والأحلام وغبار النجوم ✧
 
-.footer{
- margin-top:30px;
- font-size:12px;
- color:#a17d9b;
-}
+    <div id="visitor-counter">
+        👁️ عدد زيارات الموقع: جارٍ التحميل...
+    </div>
+</div>
 
 @media(max-width:480px){
  .container{padding:35px 14px}
@@ -744,5 +756,24 @@ function resetResult(){
 </script>
 <script data-goatcounter="https://zodiacwonderland.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+ <script>
+const counterTimer = setInterval(function () {
+
+    if (window.goatcounter &&
+        window.goatcounter.visit_count) {
+
+        clearInterval(counterTimer);
+
+        document.getElementById("visitor-counter").innerHTML =
+            "👁️ عدد زيارات الموقع:";
+
+        window.goatcounter.visit_count({
+            append: "#visitor-counter",
+            path: "TOTAL"
+        });
+    }
+
+}, 100);
+</script>
 </body>
 </html>
