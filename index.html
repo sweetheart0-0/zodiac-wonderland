@@ -1,0 +1,747 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم الأبراج السحري ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ min-height:100vh;
+ overflow-x:hidden;
+ font-family:'Cairo',sans-serif;
+ background:linear-gradient(135deg,#fce4ec,#eadbff,#fff0f5,#e7dcff);
+ background-size:400% 400%;
+ animation:gradient 12s ease infinite;
+ color:#79516f;
+}
+
+@keyframes gradient{
+ 0%,100%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+}
+
+#decorations{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+
+.floating{
+ position:absolute;
+ bottom:-60px;
+ animation:floatUp linear infinite;
+ opacity:.75;
+}
+
+@keyframes floatUp{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.9}
+ 100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+
+.sparkle{
+ position:fixed;
+ pointer-events:none;
+ color:white;
+ text-shadow:0 0 8px #fff,0 0 18px #e7a5e1;
+ animation:shine 2s ease-in-out infinite;
+ z-index:1;
+}
+
+@keyframes shine{
+ 0%,100%{opacity:.2;transform:scale(.5)}
+ 50%{opacity:1;transform:scale(1.7)}
+}
+
+.mouse-glitter{
+ position:fixed;
+ pointer-events:none;
+ z-index:9999;
+ transform:translate(-50%,-50%);
+ text-shadow:0 0 5px white,0 0 12px #f2a6e8,0 0 20px #d9a0ff;
+ animation:mouseShine 1s ease-out forwards;
+}
+
+@keyframes mouseShine{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(0)}
+ 30%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}
+ 100%{
+  opacity:0;
+  transform:translate(calc(-50% + var(--moveX)),calc(-50% + var(--moveY))) scale(.2) rotate(180deg)
+ }
+}
+
+.container{
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ padding:55px 18px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ text-align:center;
+}
+
+h1{
+ font-family:'Amiri',serif;
+ font-size:clamp(42px,8vw,72px);
+ color:#a75c91;
+ text-shadow:0 0 20px #fff;
+}
+
+.subtitle{
+ letter-spacing:1px;
+ font-size:12px;
+ margin:5px 0 25px;
+ color:#a17d9b;
+}
+
+.notice{
+ max-width:490px;
+ margin:0 auto 24px;
+ padding:15px 20px;
+ border:1px solid rgba(255,255,255,.9);
+ border-radius:20px;
+ background:rgba(255,255,255,.45);
+ backdrop-filter:blur(12px);
+ color:#936c91;
+ font-size:13px;
+ line-height:2;
+ box-shadow:0 5px 20px rgba(180,130,180,.12);
+}
+
+.notice span{
+ color:#b477a5;
+ font-size:17px;
+}
+
+.card{
+ width:100%;
+ max-width:490px;
+ padding:35px 25px;
+ border-radius:32px;
+ background:rgba(255,255,255,.62);
+ backdrop-filter:blur(18px);
+ border:1px solid rgba(255,255,255,.9);
+ box-shadow:0 15px 55px rgba(160,100,160,.18);
+ transition:.4s;
+}
+
+.card:hover{
+ box-shadow:0 20px 65px rgba(160,100,160,.28);
+}
+
+h2{
+ font-family:'Amiri',serif;
+ font-size:32px;
+ color:#a75c91;
+ margin-bottom:10px;
+}
+
+.card p{
+ font-size:14px;
+ line-height:2;
+}
+
+select{
+ width:100%;
+ padding:14px;
+ margin-top:14px;
+ border:1px solid #edc5df;
+ border-radius:15px;
+ background:#fff9fd;
+ color:#79516f;
+ outline:none;
+ font-family:inherit;
+ font-size:14px;
+ cursor:pointer;
+}
+
+button{
+ width:100%;
+ margin-top:18px;
+ padding:14px;
+ border:0;
+ border-radius:30px;
+ color:white;
+ font-family:inherit;
+ font-size:14px;
+ font-weight:700;
+ background:linear-gradient(90deg,#e5a1c8,#bd9ae8,#e5a1c8);
+ background-size:200%;
+ cursor:pointer;
+ transition:.4s;
+}
+
+button:hover{
+ background-position:right;
+ transform:translateY(-4px);
+ box-shadow:0 8px 25px #d6a4d8;
+}
+
+#result{
+ display:none;
+ margin-top:28px;
+ animation:reveal 1s ease;
+}
+
+@keyframes reveal{
+ from{opacity:0;transform:translateY(35px) scale(.9)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.zodiac-symbol{
+ font-size:78px;
+ animation:symbolFloat 3s infinite ease-in-out;
+ filter:drop-shadow(0 0 15px #e8a6dc);
+}
+
+@keyframes symbolFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
+}
+
+.zodiac-name{
+ font-family:'Amiri',serif;
+ font-size:46px;
+ font-weight:700;
+ color:#a75c91;
+}
+
+.date{
+ font-size:13px;
+ color:#aa82a0;
+ margin:7px 0 18px;
+}
+
+.description{
+ padding:20px;
+ background:rgba(255,255,255,.55);
+ border-radius:20px;
+ text-align:right;
+ line-height:2.2!important;
+ font-size:14px;
+}
+
+.description strong{color:#a75c91}
+
+.quote{
+ font-family:'Amiri',serif;
+ font-size:21px!important;
+ color:#a75c91;
+ margin:18px 0;
+}
+
+.footer{
+ margin-top:30px;
+ font-size:12px;
+ color:#a17d9b;
+}
+
+@media(max-width:480px){
+ .container{padding:35px 14px}
+ .card{padding:28px 18px}
+ .zodiac-name{font-size:40px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="decorations"></div>
+
+<div class="container">
+
+<h1>عالم الأبراج السحري</h1>
+
+<div class="subtitle">✧ حكاية صغيرة كتبتها النجوم ✧</div>
+
+<div class="notice">
+ <span>✧ تذكير صغير ✧</span>
+ <p>
+ تعتمد الأبراج والأوصاف المرتبطة بالشخصيات على التقاليد الفلكية،
+ وهي مخصصة للترفيه والتأمل الذاتي، ولا تُعد حقائق علمية مثبتة عن الشخصية.
+ </p>
+ <span>🌸✨🦋</span>
+</div>
+
+<div class="card">
+
+<h2>اكتشفي عالم برجك ♡</h2>
+
+<p>
+ كل تاريخ ميلاد يحمل حكاية صغيرة.
+ اختاري تاريخ ميلادك واكتشفي عالم برجك. 🦋
+</p>
+
+<select id="month">
+ <option value="">اختاري شهر ميلادك</option>
+ <option value="1">يناير</option>
+ <option value="2">فبراير</option>
+ <option value="3">مارس</option>
+ <option value="4">أبريل</option>
+ <option value="5">مايو</option>
+ <option value="6">يونيو</option>
+ <option value="7">يوليو</option>
+ <option value="8">أغسطس</option>
+ <option value="9">سبتمبر</option>
+ <option value="10">أكتوبر</option>
+ <option value="11">نوفمبر</option>
+ <option value="12">ديسمبر</option>
+</select>
+
+<select id="day">
+ <option value="">اختاري يوم ميلادك</option>
+</select>
+
+<button onclick="findZodiac()">اكتشفي برجك ✨</button>
+
+<div id="result">
+
+ <div class="zodiac-symbol" id="symbol"></div>
+ <div class="zodiac-name" id="name"></div>
+ <div class="date" id="dates"></div>
+ <p class="quote" id="quote"></p>
+ <div class="description" id="description"></div>
+
+ <button onclick="resetResult()">اكتشفي من جديد ♡</button>
+
+</div>
+</div>
+
+<div class="footer">
+ ✧ صُنع بالزهور والأحلام وغبار النجوم ✧
+</div>
+
+</div>
+
+<script>
+
+// تأثير اللمعان مع حركة الفأرة
+
+const glitterColors=[
+ "#ffffff","#ffd6f0","#e8b7ff","#f7b5d5","#d8c4ff"
+];
+
+const glitterIcons=["✦","✧","⋆","✵","✨"];
+
+let lastGlitterTime=0;
+
+document.addEventListener("mousemove",function(e){
+
+ const now=Date.now();
+
+ if(now-lastGlitterTime<35)return;
+
+ lastGlitterTime=now;
+
+ const star=document.createElement("span");
+
+ star.className="mouse-glitter";
+
+ star.textContent=
+ glitterIcons[Math.floor(Math.random()*glitterIcons.length)];
+
+ star.style.left=e.clientX+"px";
+ star.style.top=e.clientY+"px";
+
+ star.style.color=
+ glitterColors[Math.floor(Math.random()*glitterColors.length)];
+
+ star.style.fontSize=(8+Math.random()*16)+"px";
+
+ star.style.setProperty("--moveX",(Math.random()*70-35)+"px");
+ star.style.setProperty("--moveY",(-25-Math.random()*65)+"px");
+
+ document.body.appendChild(star);
+
+ setTimeout(()=>star.remove(),1000);
+
+});
+
+
+// الزهور والفراشات المتحركة
+
+const decorations=document.getElementById("decorations");
+
+const objects=["🦋","🌸","✧","🌷","✨","🪷","♡"];
+
+function createFloating(){
+
+ const el=document.createElement("span");
+
+ el.className="floating";
+
+ el.textContent=
+ objects[Math.floor(Math.random()*objects.length)];
+
+ el.style.left=Math.random()*100+"vw";
+
+ el.style.fontSize=(15+Math.random()*25)+"px";
+
+ el.style.animationDuration=(8+Math.random()*12)+"s";
+
+ decorations.appendChild(el);
+
+ setTimeout(()=>el.remove(),20000);
+
+}
+
+setInterval(createFloating,500);
+
+
+// النجوم اللامعة
+
+for(let i=0;i<45;i++){
+
+ const s=document.createElement("span");
+
+ s.className="sparkle";
+
+ s.textContent="✦";
+
+ s.style.left=Math.random()*100+"vw";
+
+ s.style.top=Math.random()*100+"vh";
+
+ s.style.fontSize=(7+Math.random()*12)+"px";
+
+ s.style.animationDelay=Math.random()*4+"s";
+
+ document.body.appendChild(s);
+
+}
+
+
+// اختيار تاريخ الميلاد
+
+const monthSelect=document.getElementById("month");
+
+const daySelect=document.getElementById("day");
+
+function updateDays(){
+
+ const m=Number(monthSelect.value);
+
+ const count=m?new Date(2024,m,0).getDate():31;
+
+ daySelect.innerHTML=
+ '<option value="">اختاري يوم ميلادك</option>';
+
+ for(let i=1;i<=count;i++){
+
+  daySelect.innerHTML+=
+  `<option value="${i}">${i}</option>`;
+
+ }
+
+}
+
+monthSelect.addEventListener("change",updateDays);
+
+
+// معلومات الأبراج
+
+const signs=[
+
+{
+name:"الجدي",
+symbol:"♑",
+start:[1,1],
+end:[1,19],
+dates:"من 22 ديسمبر إلى 19 يناير",
+quote:"«الأشياء العظيمة تُبنى بالصبر والإصرار»",
+element:"التراب 🌍",
+planet:"زحل 🪐",
+color:"البني والأخضر الداكن",
+flower:"زهرة الثالوث 🌸",
+traits:"طموحة، منضبطة، مسؤولة وعملية.",
+description:"يرتبط برج الجدي تقليدياً بالعزيمة والإحساس القوي بالمسؤولية. تقدّرين الاستقرار وتفضّلين بناء أشياء ذات معنى بدل السعي وراء الحماس المؤقت. قد تبدين هادئة في البداية، لكن الوفاء والالتزام من الصفات التي تُنسب إلى هذا البرج. كما تقدّرين الصراحة والاجتهاد."
+},
+
+{
+name:"الدلو",
+symbol:"♒",
+start:[1,20],
+end:[2,18],
+dates:"من 20 يناير إلى 18 فبراير",
+quote:"«وُلدتِ لتكوني مختلفة، ولتفكري خارج الحدود»",
+element:"الهواء 🌬️",
+planet:"أورانوس ⚡",
+color:"الأزرق الكهربائي والفضي",
+flower:"الأوركيد 🌺",
+traits:"مستقلة، مبتكرة، فضولية ومميزة.",
+description:"يرتبط برج الدلو بطريقة تفكير غير تقليدية. تحبين استكشاف الأفكار وطرح الأسئلة غير المعتادة ورؤية العالم من زوايا مختلفة. الاستقلالية مهمة بالنسبة إليك، وتقدّرين الصداقات التي تسمح لكل شخص بأن يكون على طبيعته. وقد يأخذك خيالك إلى أماكن غير متوقعة."
+},
+
+{
+name:"الحوت",
+symbol:"♓",
+start:[2,19],
+end:[3,20],
+dates:"من 19 فبراير إلى 20 مارس",
+quote:"«عالم صغير من الأحلام يسكن داخلك»",
+element:"الماء 🌊",
+planet:"نبتون 🔮",
+color:"الأخضر البحري والبنفسجي الفاتح",
+flower:"زنبق الماء 🪷",
+traits:"خيالية، متعاطفة، حدسية وفنية.",
+description:"يرتبط برج الحوت تقليدياً بالخيال والحساسية. قد تستمتعين بالموسيقى والفن والقصص وكل ما يسمح لك باستكشاف عالمك الداخلي. تقدّرين اللطف والعلاقات العميقة، ويساعدك جانبك الإبداعي على رؤية احتمالات قد لا ينتبه إليها الآخرون."
+},
+
+{
+name:"الحمل",
+symbol:"♈",
+start:[3,21],
+end:[4,19],
+dates:"من 21 مارس إلى 19 أبريل",
+quote:"«قلب شجاع ومغامرات لا تنتهي»",
+element:"النار 🔥",
+planet:"المريخ ❤️",
+color:"الأحمر والبرتقالي",
+flower:"التوليب 🌷",
+traits:"حيوية، شجاعة، متحمسة ومحبّة للمغامرة.",
+description:"يرتبط برج الحمل بالمبادرة وحب التحديات. قد تحبين أخذ الخطوة الأولى وتجربة أشياء جديدة وتحويل الأفكار إلى أفعال. حماسك قد يكون مُلهماً لمن حولك، وغالباً ما تقدّرين الصراحة والتواصل المباشر. كما تجذبك البدايات الجديدة والفرص المختلفة."
+},
+
+{
+name:"الثور",
+symbol:"♉",
+start:[4,20],
+end:[5,20],
+dates:"من 20 أبريل إلى 20 مايو",
+quote:"«الرقة جمال، لكن القوة هي أساسك»",
+element:"التراب 🌍",
+planet:"الزهرة 💗",
+color:"الأخضر الزمردي والوردي",
+flower:"الوردة 🌹",
+traits:"صبورة، وفية، مصممة وتقدّر الجمال.",
+description:"يرتبط برج الثور بالاستقرار وتقدير متع الحياة البسيطة. قد تستمتعين بالأماكن الجميلة والموسيقى والفن واللحظات الهادئة. الثقة والوفاء من المعاني المهمة في هذا البرج. وعندما تقررين ما يهمك، تميلين إلى التعامل معه بصبر ومثابرة."
+},
+
+{
+name:"الجوزاء",
+symbol:"♊",
+start:[5,21],
+end:[6,20],
+dates:"من 21 مايو إلى 20 يونيو",
+quote:"«ألف سؤال ومليون احتمال»",
+element:"الهواء 🌬️",
+planet:"عطارد 🪽",
+color:"الأصفر والأزرق الفاتح",
+flower:"الخزامى 💜",
+traits:"فضولية، معبّرة، مرنة واجتماعية.",
+description:"يرتبط برج الجوزاء بالفضول والتواصل. قد تستمتعين باكتشاف مواضيع جديدة وتبادل الأفكار والتعرف على أشخاص يملكون وجهات نظر مختلفة. التنوع يجعل الحياة أكثر إثارة بالنسبة إليك، وقد تساعدك مرونتك على التأقلم مع المواقف الجديدة. كما يُنسب إليك حب الكلمات والتعلّم."
+},
+
+{
+name:"السرطان",
+symbol:"♋",
+start:[6,21],
+end:[7,22],
+dates:"من 21 يونيو إلى 22 يوليو",
+quote:"«قلب رقيق قادر على احتضان كون كامل»",
+element:"الماء 🌊",
+planet:"القمر 🌙",
+color:"اللؤلؤي والفضي",
+flower:"الوردة البيضاء 🌹",
+traits:"حنونة، خيالية، حامية ومتفهمة.",
+description:"يرتبط برج السرطان بالعمق العاطفي والتقدير الكبير للبيت والشعور بالانتماء. قد تكون الذكريات والعلاقات القريبة مهمة جداً بالنسبة إليك. وربما تحبين خلق أجواء مريحة وجعل الأشخاص من حولك يشعرون بالتقدير. ويُحتفى في هذا البرج بالخيال والطبيعة الحنونة."
+},
+
+{
+name:"الأسد",
+symbol:"♌",
+start:[7,23],
+end:[8,22],
+dates:"من 23 يوليو إلى 22 أغسطس",
+quote:"«لم تُخلقي لتُخفي نورك»",
+element:"النار 🔥",
+planet:"الشمس ☀️",
+color:"الاحمر والذهبي",
+flower:"الورد الاحمر 🥀",
+traits:"مبدعة، كريمة، معبّرة وواثقة.",
+description:"يرتبط برج الأسد بالإبداع والدفء والتعبير عن الذات. قد تحبين الأنشطة التي تسمح لك بإظهار مواهبك وجمع الناس حولك. الكرم والحماس من الصفات المرتبطة بهذا البرج. تقدّرين التشجيع والاهتمام، كما تستمتعين بمنح الآخرين الدعم وصنع لحظات لا تُنسى."
+},
+
+{
+name:"العذراء",
+symbol:"♍",
+start:[8,23],
+end:[9,22],
+dates:"من 23 أغسطس إلى 22 سبتمبر",
+quote:"«يكمن الجمال في التفاصيل التي لا يلاحظها الآخرون»",
+element:"التراب 🌍",
+planet:"عطارد 🪽",
+color:"الزيتي والبيج",
+flower:"الأقحوان 🌼",
+traits:"ملاحِظة، متفكرة، منظمة وتحليلية.",
+description:"يرتبط برج العذراء بالاهتمام بالتفاصيل وحب التعلّم. قد تستمتعين بفهم طريقة عمل الأشياء وتنظيم الأفكار وإيجاد حلول عملية. وربما تلاحظين تفاصيل صغيرة تصنع فرقاً كبيراً. ويمكن لطريقتك المتأنية أن تساعدك على تحويل الخطط المعقدة إلى خطوات واضحة."
+},
+
+{
+name:"الميزان",
+symbol:"♎",
+start:[9,23],
+end:[10,22],
+dates:"من 23 سبتمبر إلى 22 أكتوبر",
+quote:"«الأناقة ليست مظهراً فقط، بل طريقة لرؤية الحياة»",
+element:"الهواء 🌬️",
+planet:"الزهرة 💗",
+color:"الوردي والسماء الزرقاء",
+flower:"الكوبية 🌸",
+traits:"دبلوماسية، فنية، جذابة وتحب الانسجام.",
+description:"يرتبط برج الميزان بالتوازن والجمال والعلاقات. قد تنجذبين إلى الفن والموضة والموسيقى والأماكن الجميلة. وتقدّرين الحوارات الهادئة ووجهات النظر المختلفة. كما يُعد البحث عن العدل والانسجام من المواضيع المهمة المرتبطة بهذا البرج."
+},
+
+{
+name:"العقرب",
+symbol:"♏",
+start:[10,23],
+end:[11,21],
+dates:"من 23 أكتوبر إلى 21 نوفمبر",
+quote:"«هناك الكثير مما لا تراه العين فيك»",
+element:"الماء 🌊",
+planet:"بلوتو 🔮",
+color:"العنابي والأسود",
+flower:"الفاوانيا 🌺",
+traits:"مصممة، ملاحِظة، شغوفة وقوية التصرف.",
+description:"يرتبط برج العقرب تقليدياً بالعمق والفضول والإصرار. قد تستمتعين بالألغاز والتحقيق وفهم ما يكمن خلف الأشياء. الصراحة والثقة قد تكونان مهمتين في علاقاتك. وغالباً ما تفضلين الحوارات العميقة على الأحاديث السطحية."
+},
+
+{
+name:"القوس",
+symbol:"♐",
+start:[11,22],
+end:[12,21],
+dates:"من 22 نوفمبر إلى 21 ديسمبر",
+quote:"«العالم أجمل من أن نتوقف عن استكشافه»",
+element:"النار 🔥",
+planet:"المشتري 🌟",
+color:"البنفسجي والفيروزي",
+flower:"القرنفل 🌺",
+traits:"مغامِرة، متفائلة، مستقلة وفضولية.",
+description:"يرتبط برج القوس بالاستكشاف والحرية والحماس للتعلّم. قد تستمتعين بالسفر واكتشاف الثقافات وطرح الأسئلة الكبيرة عن العالم. التجارب الجديدة قد تلهمك، وتقدّرين الأشخاص المنفتحين الذين يحبون تجربة أشياء مختلفة."
+}
+
+];
+
+
+// تحديد البرج حسب تاريخ الميلاد
+
+function findZodiac(){
+
+ const m=Number(monthSelect.value);
+ const d=Number(daySelect.value);
+
+ if(!m||!d){
+  alert("يرجى اختيار شهر ويوم الميلاد أولاً! 🌸");
+  return;
+ }
+
+ let sign;
+
+ if(m===12&&d>=22){
+  sign=signs[0];
+ }
+
+ else{
+
+  sign=signs.find(z=>{
+
+   const after=
+   m>z.start[0]||(m===z.start[0]&&d>=z.start[1]);
+
+   const before=
+   m<z.end[0]||(m===z.end[0]&&d<=z.end[1]);
+
+   return after&&before;
+
+  });
+
+ }
+
+ if(!sign){
+  alert("تعذر تحديد البرج، يرجى التحقق من تاريخ الميلاد.");
+  return;
+ }
+
+ document.getElementById("symbol").textContent=sign.symbol;
+
+ document.getElementById("name").textContent=sign.name;
+
+ document.getElementById("dates").textContent=sign.dates;
+
+ document.getElementById("quote").textContent=sign.quote;
+
+ document.getElementById("description").innerHTML=`
+
+ <strong>✧ الصفات المرتبطة بالبرج:</strong><br>
+ ${sign.traits}<br><br>
+
+ ${sign.description}<br><br>
+
+ <strong>✧ العنصر:</strong> ${sign.element}<br>
+
+ <strong>✧ الكوكب الحاكم:</strong> ${sign.planet}<br>
+
+ <strong>✧ الألوان:</strong> ${sign.color}<br>
+
+ <strong>✧ الزهرة:</strong> ${sign.flower}<br><br>
+
+ <em>
+ تذكّري: أوصاف الأبراج مخصصة للترفيه والتأمل،
+ وليست اختبارات علمية للشخصية.
+ </em>
+
+ `;
+
+ const result=document.getElementById("result");
+
+ result.style.display="block";
+
+ result.style.animation="none";
+
+ void result.offsetWidth;
+
+ result.style.animation="reveal 1s ease";
+
+ result.scrollIntoView({
+  behavior:"smooth",
+  block:"nearest"
+ });
+
+ for(let i=0;i<12;i++){
+  setTimeout(createFloating,i*120);
+ }
+
+}
+
+
+// إعادة الاختيار
+
+function resetResult(){
+
+ document.getElementById("result").style.display="none";
+
+ monthSelect.value="";
+
+ updateDays();
+
+ daySelect.value="";
+
+}
+
+</script>
+
+</body>
+</html>
