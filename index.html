@@ -756,24 +756,32 @@ function resetResult(){
 </script>
 <script data-goatcounter="https://zodiacwonderland.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
- <script>
-const counterTimer = setInterval(function () {
+<div id="visitor-counter">
+    👁️ عدد زيارات الموقع:
+</div>
+
+<script>
+let timer = setInterval(function () {
 
     if (window.goatcounter &&
         window.goatcounter.visit_count) {
 
-        clearInterval(counterTimer);
-
-        document.getElementById("visitor-counter").innerHTML =
-            "👁️ عدد زيارات الموقع:";
+        clearInterval(timer);
 
         window.goatcounter.visit_count({
-            append: "#visitor-counter",
-            path: "TOTAL"
+            append: '#visitor-counter',
+            path: 'TOTAL'
         });
+
     }
 
 }, 100);
+</script>
+
+<script
+    data-goatcounter="https://zodiacwonderland.goatcounter.com/count"
+    async
+    src="https://gc.zgo.at/count.js">
 </script>
 </body>
 </html>
